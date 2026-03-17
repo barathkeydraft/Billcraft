@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Saffron Invoice Design Preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Space+Mono:wght@400;700&family=Sora:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --background-canvas: #eeeadf;
+        --background-panel: #e4dccd;
+        --surface-light: #fffaf1;
+        --surface-light-alt: #f3ecde;
+        --surface-dark: #17151f;
+        --surface-dark-alt: #24212f;
+        --accent-saffron: #f3a712;
+        --accent-lime: #d8f542;
+        --accent-teal: #2bc4b3;
+        --ink-primary: #17151f;
+        --ink-muted: #6c6978;
+        --ink-inverse: #fffaf1;
+        --border-soft: #d2c7b8;
+        --status-paid: #1da86d;
+        --status-issued: #f2a60f;
+        --status-overdue: #d6483f;
+        --shadow: 0 20px 50px rgba(21, 19, 26, 0.12);
+      }
+
+      body.dark {
+        --background-canvas: #15131a;
+        --background-panel: #1b1823;
+        --surface-light: #24212f;
+        --surface-light-alt: #2e2a38;
+        --surface-dark: #fffaf1;
+        --surface-dark-alt: #efe6d8;
+        --accent-saffron: #ffd16b;
+        --accent-lime: #d8f542;
+        --accent-teal: #83ebdd;
+        --ink-primary: #fffaf1;
+        --ink-muted: #d0c9d7;
+        --ink-inverse: #17151f;
+        --border-soft: #443f4d;
+        --shadow: 0 22px 55px rgba(0, 0, 0, 0.28);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(circle at top right, rgba(216, 245, 66, 0.15), transparent 25%),
+          radial-gradient(circle at bottom left, rgba(43, 196, 179, 0.12), transparent 30%),
+          var(--background-canvas);
+        color: var(--ink-primary);
+        font-family: "DM Sans", sans-serif;
+        transition: background 220ms ease, color 220ms ease;
+      }
+
+      .page {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 32px 20px 56px;
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .brand-mark {
+        width: 44px;
+        height: 44px;
+        border-radius: 16px;
+        display: grid;
+        place-items: center;
+        background: var(--surface-dark);
+        color: var(--accent-lime);
+        font-family: "Sora", sans-serif;
+        font-weight: 800;
+      }
+
+      .pill {
+        border: 1px solid var(--border-soft);
+        background: var(--surface-light);
+        border-radius: 999px;
+        color: var(--ink-primary);
+        padding: 10px 16px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 24px;
+        align-items: stretch;
+        margin-bottom: 32px;
+      }
+
+      .hero-card,
+      .panel,
+      .phone {
+        border-radius: 28px;
+        box-shadow: var(--shadow);
+      }
+
+      .hero-card {
+        background: var(--surface-dark);
+        color: var(--ink-inverse);
+        padding: 28px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-card::after {
+        content: "";
+        position: absolute;
+        inset: auto -40px -60px auto;
+        width: 180px;
+        height: 180px;
+        border-radius: 999px;
+        background: radial-gradient(circle, rgba(216, 245, 66, 0.3), transparent 70%);
+      }
+
+      .eyebrow {
+        font-size: 12px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        opacity: 0.8;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: "Sora", sans-serif;
+        margin: 0;
+      }
+
+      .hero h1 {
+        font-size: clamp(40px, 6vw, 62px);
+        line-height: 0.98;
+        margin: 10px 0 16px;
+        max-width: 10ch;
+      }
+
+      .hero p {
+        max-width: 48ch;
+        color: rgba(255, 250, 241, 0.82);
+        line-height: 1.55;
+      }
+
+      .hero-metrics {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 24px;
+      }
+
+      .metric {
+        background: rgba(255, 250, 241, 0.08);
+        border: 1px solid rgba(255, 250, 241, 0.08);
+        border-radius: 20px;
+        padding: 14px;
+      }
+
+      .metric strong {
+        display: block;
+        font-size: 22px;
+        margin-top: 4px;
+      }
+
+      .panel {
+        background: var(--surface-light);
+        padding: 24px;
+      }
+
+      .palette {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 12px;
+        margin-top: 16px;
+      }
+
+      .swatch {
+        border-radius: 20px;
+        padding: 14px;
+        min-height: 104px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border: 1px solid rgba(0, 0, 0, 0.04);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        margin-bottom: 32px;
+      }
+
+      .component-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .button {
+        border: none;
+        border-radius: 18px;
+        padding: 14px 18px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .button.primary { background: var(--surface-dark); color: var(--ink-inverse); }
+      .button.lime { background: var(--accent-lime); color: #17151f; }
+      .button.secondary { background: var(--surface-light-alt); color: var(--ink-primary); }
+
+      .input {
+        background: var(--surface-light-alt);
+        border: 1px solid var(--border-soft);
+        border-radius: 18px;
+        padding: 14px 16px;
+        color: var(--ink-muted);
+      }
+
+      .tag {
+        display: inline-flex;
+        padding: 8px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .tag.success { background: rgba(29, 168, 109, 0.14); color: var(--status-paid); }
+      .tag.warning { background: rgba(242, 166, 15, 0.16); color: var(--status-issued); }
+      .tag.danger { background: rgba(214, 72, 63, 0.14); color: var(--status-overdue); }
+
+      .phones {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(220px, 1fr));
+        gap: 22px;
+      }
+
+      .phone {
+        background: linear-gradient(180deg, var(--surface-light), var(--surface-light-alt));
+        padding: 16px;
+        border: 1px solid var(--border-soft);
+      }
+
+      .phone-screen {
+        border-radius: 26px;
+        background: var(--background-canvas);
+        padding: 18px;
+        min-height: 480px;
+      }
+
+      .phone-dark-card {
+        background: var(--surface-dark);
+        color: var(--ink-inverse);
+        border-radius: 24px;
+        padding: 18px;
+        margin-bottom: 16px;
+      }
+
+      .phone-row,
+      .ledger {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .quick-actions {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .action {
+        border-radius: 18px;
+        padding: 14px 10px;
+        text-align: center;
+        font-weight: 800;
+      }
+
+      .ledger {
+        background: var(--surface-light);
+        border-radius: 18px;
+        padding: 14px;
+        margin-top: 10px;
+        border-left: 6px solid var(--accent-saffron);
+      }
+
+      .mono {
+        font-family: "Space Mono", monospace;
+      }
+
+      .footer-note {
+        text-align: center;
+        color: var(--ink-muted);
+        font-size: 14px;
+      }
+
+      @media (max-width: 900px) {
+        .hero,
+        .grid,
+        .phones {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="topbar">
+        <div class="brand">
+          <div class="brand-mark">SI</div>
+          <div>
+            <div class="eyebrow">Design preview</div>
+            <h2>Saffron Invoice</h2>
+          </div>
+        </div>
+        <button class="pill" id="modeToggle">Toggle theme</button>
+      </div>
+
+      <section class="hero">
+        <div class="hero-card">
+          <div class="eyebrow">Warm-industrial fintech for GST billing</div>
+          <h1>Send faster. Collect faster.</h1>
+          <p>
+            A native-first invoice system for Indian solo businesses, built around quick issuing,
+            local confidence, and clearer cash movement.
+          </p>
+          <div class="hero-metrics">
+            <div class="metric">
+              <span class="eyebrow">Issued</span>
+              <strong>₹1,28,400</strong>
+            </div>
+            <div class="metric">
+              <span class="eyebrow">Collected</span>
+              <strong>₹74,200</strong>
+            </div>
+            <div class="metric">
+              <span class="eyebrow">Outstanding</span>
+              <strong>₹54,200</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="eyebrow">Font specimens</div>
+          <h2 style="margin-top: 10px;">Sora for confident headings</h2>
+          <p>DM Sans keeps forms, labels, and ledgers readable without becoming generic.</p>
+          <p class="mono">Space Mono anchors GSTIN, invoice numbers, HSN/SAC, and tax data.</p>
+          <div class="component-row">
+            <span class="tag success">Paid</span>
+            <span class="tag warning">Issued</span>
+            <span class="tag danger">Overdue</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="panel">
+          <div class="eyebrow">Palette</div>
+          <div class="palette">
+            <div class="swatch" style="background:#eeeadf;"><strong>Canvas</strong><span>#eeeadf</span></div>
+            <div class="swatch" style="background:#fffaf1;"><strong>Surface</strong><span>#fffaf1</span></div>
+            <div class="swatch" style="background:#17151f;color:#fffaf1;"><strong>Dark</strong><span>#17151f</span></div>
+            <div class="swatch" style="background:#f3a712;"><strong>Saffron</strong><span>#f3a712</span></div>
+            <div class="swatch" style="background:#d8f542;"><strong>Lime</strong><span>#d8f542</span></div>
+            <div class="swatch" style="background:#2bc4b3;"><strong>Teal</strong><span>#2bc4b3</span></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="eyebrow">Components</div>
+          <div class="component-row">
+            <button class="button primary">Generate PDF</button>
+            <button class="button lime">New Invoice</button>
+            <button class="button secondary">Record Payment</button>
+          </div>
+          <div class="component-row">
+            <div class="input" style="width: 100%;">Customer name</div>
+            <div class="input" style="width: 48%;">Invoice prefix</div>
+            <div class="input" style="width: 48%;">Payment terms</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="phones">
+        <article class="phone">
+          <div class="phone-screen">
+            <div class="phone-dark-card">
+              <div class="eyebrow">Home</div>
+              <h3 style="margin: 8px 0 12px;">Cash cockpit</h3>
+              <div class="phone-row"><span>Outstanding</span><strong>₹54,200</strong></div>
+              <div class="phone-row"><span>Collected</span><strong>₹74,200</strong></div>
+            </div>
+            <div class="quick-actions">
+              <div class="action" style="background:#17151f;color:#fffaf1;">Send</div>
+              <div class="action" style="background:#2bc4b3;color:#17151f;">Collect</div>
+              <div class="action" style="background:#d8f542;color:#17151f;">New</div>
+            </div>
+            <div class="ledger">
+              <div>
+                <div class="mono">INV/FY25-26/0041</div>
+                <strong>Meta Platforms Inc.</strong>
+              </div>
+              <div><strong>₹28,320</strong></div>
+            </div>
+            <div class="ledger" style="border-left-color:#d6483f;">
+              <div>
+                <div class="mono">INV/FY25-26/0040</div>
+                <strong>J&J Pharma</strong>
+              </div>
+              <div><strong>₹12,840</strong></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="phone">
+          <div class="phone-screen">
+            <div class="phone-dark-card">
+              <div class="eyebrow">Composer</div>
+              <h3 style="margin: 8px 0 12px;">Review GST with confidence</h3>
+              <div class="phone-row"><span>Taxable</span><strong>₹24,000</strong></div>
+              <div class="phone-row"><span>CGST + SGST</span><strong>₹2,160 + ₹2,160</strong></div>
+            </div>
+            <div class="ledger" style="border-left-color:#d8f542;">
+              <div>
+                <div class="mono">998314</div>
+                <strong>Website retainer</strong>
+              </div>
+              <div><strong>₹28,320</strong></div>
+            </div>
+            <div class="panel" style="padding:16px;margin-top:16px;">
+              <div class="eyebrow">Share state</div>
+              <h3 style="margin-top:8px;">PDF ready to send</h3>
+              <p style="margin:8px 0 0;">Generate once, share to WhatsApp, email, or files.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="phone">
+          <div class="phone-screen">
+            <div class="phone-dark-card">
+              <div class="eyebrow">Buyer vault</div>
+              <h3 style="margin: 8px 0 12px;">Meta Platforms Inc.</h3>
+              <div class="phone-row"><span>Outstanding</span><strong>₹32,500</strong></div>
+              <div class="phone-row"><span>Invoices</span><strong>7</strong></div>
+            </div>
+            <div class="ledger">
+              <div>
+                <div class="mono">GSTIN</div>
+                <strong>29ABCDE1234F1Z5</strong>
+              </div>
+              <div><span class="tag warning">Issued</span></div>
+            </div>
+            <div class="ledger">
+              <div>
+                <div class="mono">INV/FY25-26/0037</div>
+                <strong>Due Mar 24</strong>
+              </div>
+              <div><strong>₹18,750</strong></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <p class="footer-note">
+        Preview artifact for the Saffron Invoice redesign system. Built to demonstrate the warm-modern,
+        high-contrast mobile direction before deeper polish on device.
+      </p>
+    </div>
+
+    <script>
+      document.getElementById('modeToggle').addEventListener('click', function () {
+        document.body.classList.toggle('dark');
+      });
+    </script>
+  </body>
+</html>
